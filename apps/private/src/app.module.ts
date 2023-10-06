@@ -1,0 +1,66 @@
+import {Module} from "@nestjs/common";
+import {ConfigModule, ConfigService} from "@nestjs/config";
+import {APP_FILTER, APP_GUARD, APP_INTERCEPTOR} from "@nestjs/core";
+import {ThrottlerGuard, ThrottlerModule} from "@nestjs/throttler";
+import {AllExceptionsFiler} from "./exception/all-exceptions.filter";
+import {ExceptionModule} from "./exception/exception.module";
+import {LoggingInterceptor} from "./logging/logging.interceptor";
+import {LoggingModule} from "./logging/logging.module";
+import {PrismaService} from "./prisma.service";
+import {SecurityModule} from "@core/security";
+import {JwtAuthGuard} from "@core/security/auth/jwt-auth.guard";
+import {PrivilegesGuard} from "@core/security/auth/privileges/privileges.guard";
+import {IpGuard} from "@core/security/filters/ip/ip.guard";
+import {UserAgentGuard} from "@core/security/filters/user-agent/user-agent.guard";
+import {AppController} from "./app.controller";
+
+@Module({
+	imports: [
+		ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env.private' }),
+		ThrottlerModule.forRootAsync({
+			imports: [ConfigModule],
+			useFactory: (configService: ConfigService) => [{
+				ttl: configService.get<number>("THROTTLE_TTL"),
+				limit: configService.get<number>("THROTTLE_LIMIT"),
+			}],
+			inject: [ConfigService],
+		}),
+		SecurityModule,
+		LoggingModule,
+		ExceptionModule,
+	],
+	controllers: [AppController],
+	providers: [
+		{
+			provide: APP_GUARD,
+			useClass: JwtAuthGuard,
+		},
+		{
+			provide: APP_GUARD,
+			useClass: PrivilegesGuard,
+		},
+		{
+			provide: APP_GUARD,
+			useClass: IpGuard,
+		},
+		{
+			provide: APP_GUARD,
+			useClass: UserAgentGuard,
+		},
+		{
+			provide: APP_GUARD,
+			useClass: ThrottlerGuard,
+		},
+		{
+			provide: APP_INTERCEPTOR,
+			useClass: LoggingInterceptor,
+		},
+		{
+			provide: APP_FILTER,
+			useClass: AllExceptionsFiler,
+		},
+		PrismaService,
+	],
+	exports: [PrismaService],
+})
+export class AppModule {}

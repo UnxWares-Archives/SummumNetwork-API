@@ -1,0 +1,1 @@
+{"version":3,"file":"user-agent.module.js","sourceRoot":"","sources":["user-agent.module.ts"],"names":[],"mappings":";;;;;;;;;AAAA,2CAAwC;AACxC,6DAAwD;AACxD,yDAAoD;AAM7C,IAAM,eAAe,6BAArB,MAAM,eAAe;CAAG,CAAA;0BAAlB,eAAe;IAJ3B,IAAA,eAAM,EAAC;QACN,SAAS,EAAE,CAAC,qCAAgB,EAAE,iCAAc,CAAC;QAC7C,OAAO,EAAE,CAAC,qCAAgB,EAAE,iCAAc,CAAC;KAC5C,CAAC;GACW,eAAe,CAAG"}
