@@ -28,7 +28,6 @@ export class AuthService {
 			const { applicationSecret, ...result } = user;
 			return result;
 		}
-		console.log('Authentification failed for user ' + user.applicationId)
 		return null;
 	}
 
