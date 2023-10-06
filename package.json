@@ -1,5 +1,5 @@
 {
-  "name": "nestjs-monorepo-starter",
+  "name": "bothapi",
   "version": "0.1",
   "description": "",
   "author": "Davidutz_",
@@ -10,7 +10,7 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node main",
+    "start:prod": " dotenv -e .env.database -- node main",
     "format": "pnpm biome check .",
     "generate:app": "nest generate app",
     "generate:lib": "nest generate lib",

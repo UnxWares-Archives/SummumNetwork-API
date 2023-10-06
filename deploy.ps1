@@ -13,9 +13,10 @@ else {
     pnpm build $args[0]
     Copy-Item -Path .\package.json -Destination .\dist\apps\$($args[0])
 
-    if (Test-Path .\apps\$($args[0])\prisma\client) {
-        Remove-Item -Path .\dist\apps\$($args[0])\prisma -ErrorAction Ignore
-        mkdir .\dist\apps\$($args[0])\prisma
-        Copy-Item -Recurse -Path .\apps\$($args[0])\prisma\client -Destination .\dist\apps\$($args[0])\prisma\client
+    Copy-Item -Path .\apps\$($args[0])\prisma\schema.prisma -Destination .\dist\apps\$($args[0])
+
+    $EXAMPLES = Get-ChildItem -Path .\apps\$($args[0]) -Recurse -Filter *.example
+    foreach ($EXAMPLE in $EXAMPLES) {
+        Copy-Item -Path $EXAMPLE.FullName -Destination .\dist\apps\$($args[0])\
     }
 }

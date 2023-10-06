@@ -17,9 +17,10 @@ else
   pnpm build "$1"
   cp ./package.json ./dist/apps/"$1"
 
-  if test -d ./apps/"$1"/prisma/client; then
-    rm -rf ./dist/apps/"$1"/prisma
-    mkdir ./dist/apps/"$1"/prisma
-    cp -r ./apps/"$1"/prisma/client ./dist/apps/"$1"/prisma/client
-  fi
+  cp ./apps/"$1"/prisma/schema.prisma ./dist/apps/"$1"/
+
+  EXAMPLES=$(find apps/"$1" -type f -name "*.example")
+  for EXAMPLE in $EXAMPLES; do
+    cp "$EXAMPLE" ./apps/"$1"/
+  done
 fi
