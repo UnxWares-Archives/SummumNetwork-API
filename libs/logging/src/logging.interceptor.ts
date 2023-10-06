@@ -12,10 +12,7 @@ import { LoggingService } from "./logging.service";
 export class LoggingInterceptor implements NestInterceptor {
 	constructor(private loggingService: LoggingService) {}
 
-	intercept(
-		context: ExecutionContext,
-		next: CallHandler<any>,
-	): Observable<any> {
+	intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
 		const request: Request = context.switchToHttp().getRequest();
 		const response: Response = context.switchToHttp().getResponse();
 		const now: number = Date.now();

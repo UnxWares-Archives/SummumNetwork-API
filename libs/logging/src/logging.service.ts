@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { Request, Response } from "express";
+import { LoggedRequest, LoggedResponse } from "../prisma/client";
 import { LogsService } from "./logs/logs.service";
-import {LoggedRequest, LoggedResponse} from "../prisma/client";
 
 @Injectable()
 export class LoggingService {
@@ -10,7 +10,7 @@ export class LoggingService {
 	async log(
 		request: Request,
 		response: Response,
-		data: any,
+		data: unknown,
 		timeToHandle: number,
 	): Promise<void> {
 		const prismaRequest: LoggedRequest = await this.logsService.createRequest(

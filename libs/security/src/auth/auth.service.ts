@@ -1,7 +1,7 @@
-import {Inject, Injectable} from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import { UserApplication } from "../../prisma/client";
 import * as argon2 from "argon2";
+import { UserApplication } from "../../prisma/client";
 import { JwtPayload } from "./jwt-payload.interface";
 import { UsersService } from "./users/users.service";
 
@@ -12,10 +12,7 @@ export class AuthService {
 		private jwtService: JwtService,
 	) {}
 
-	async validateUser(
-		applicationId: string,
-		applicationSecret: string,
-	): Promise<any> {
+	async validateUser(applicationId: string, applicationSecret: string) {
 		const user: UserApplication = await this.usersService.findOne(
 			applicationId,
 		);
@@ -24,7 +21,6 @@ export class AuthService {
 			user &&
 			(await argon2.verify(user.applicationSecret, applicationSecret))
 		) {
-			// eslint-disable-next-line @typescript-eslint/no-unused-vars
 			const { applicationSecret, ...result } = user;
 			return result;
 		}

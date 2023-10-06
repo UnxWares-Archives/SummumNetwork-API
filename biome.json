@@ -9,6 +9,11 @@
 			"recommended": true
 		}
 	},
+	"javascript": {
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
+		}
+	},
 	"files": {
 		"ignore": ["*.js", "*.d.ts"]
 	}

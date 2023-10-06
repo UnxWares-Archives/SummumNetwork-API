@@ -1,6 +1,6 @@
-import { PrismaService } from "../../prisma.service";
 import { Injectable } from "@nestjs/common";
 import { Privilege, UserApplication } from "../../../prisma/client";
+import { PrismaService } from "../../prisma.service";
 
 @Injectable()
 export class UsersService {

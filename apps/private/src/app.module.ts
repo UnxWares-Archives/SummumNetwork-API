@@ -1,28 +1,30 @@
-import {Module} from "@nestjs/common";
-import {ConfigModule, ConfigService} from "@nestjs/config";
-import {APP_FILTER, APP_GUARD, APP_INTERCEPTOR} from "@nestjs/core";
-import {ThrottlerGuard, ThrottlerModule} from "@nestjs/throttler";
-import {AllExceptionsFiler} from "./exception/all-exceptions.filter";
-import {ExceptionModule} from "./exception/exception.module";
-import {PrismaService} from "./prisma.service";
-import {SecurityModule} from "@core/security";
-import {JwtAuthGuard} from "@core/security/auth/jwt-auth.guard";
-import {PrivilegesGuard} from "@core/security/auth/privileges/privileges.guard";
-import {IpGuard} from "@core/security/filters/ip/ip.guard";
-import {UserAgentGuard} from "@core/security/filters/user-agent/user-agent.guard";
-import {AppController} from "./app.controller";
-import {LoggingModule} from "@core/logging";
-import {LoggingInterceptor} from "@core/logging/logging.interceptor";
+import { LoggingModule } from "@core/logging";
+import { LoggingInterceptor } from "@core/logging/logging.interceptor";
+import { SecurityModule } from "@core/security";
+import { JwtAuthGuard } from "@core/security/auth/jwt-auth.guard";
+import { PrivilegesGuard } from "@core/security/auth/privileges/privileges.guard";
+import { IpGuard } from "@core/security/filters/ip/ip.guard";
+import { UserAgentGuard } from "@core/security/filters/user-agent/user-agent.guard";
+import { Module } from "@nestjs/common";
+import { ConfigModule, ConfigService } from "@nestjs/config";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
+import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import { AppController } from "./app.controller";
+import { AllExceptionsFiler } from "./exception/all-exceptions.filter";
+import { ExceptionModule } from "./exception/exception.module";
+import { PrismaService } from "./prisma.service";
 
 @Module({
 	imports: [
-		ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env.private' }),
+		ConfigModule.forRoot({ isGlobal: true, envFilePath: ".env.private" }),
 		ThrottlerModule.forRootAsync({
 			imports: [ConfigModule],
-			useFactory: (configService: ConfigService) => [{
-				ttl: configService.get<number>("THROTTLE_TTL"),
-				limit: configService.get<number>("THROTTLE_LIMIT"),
-			}],
+			useFactory: (configService: ConfigService) => [
+				{
+					ttl: configService.get<number>("THROTTLE_TTL"),
+					limit: configService.get<number>("THROTTLE_LIMIT"),
+				},
+			],
 			inject: [ConfigService],
 		}),
 		SecurityModule,
