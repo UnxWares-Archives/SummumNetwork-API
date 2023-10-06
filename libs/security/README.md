@@ -57,7 +57,7 @@ The Security library includes the following features:
 #### -  Example Usage
 ```ts
 import { Controller, Get, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard, Public, HasPrivileges } from '@your-package-name/nestjs-security';
+import { JwtAuthGuard, Public, HasPrivileges } from '@core/security';
 
 @Controller('app')
 export class AppController {
