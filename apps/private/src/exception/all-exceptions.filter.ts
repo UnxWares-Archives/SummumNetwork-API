@@ -7,7 +7,7 @@ import {
 } from "@nestjs/common";
 import { HttpAdapterHost } from "@nestjs/core";
 import { Request, Response } from "express";
-import { LoggingService } from "../logging/logging.service";
+import {LoggingService} from "@core/logging";
 
 @Catch()
 export class AllExceptionsFiler implements ExceptionFilter {

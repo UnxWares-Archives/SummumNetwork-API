@@ -10,6 +10,29 @@ generator client {
 }
 
 // MODELS
+model UserGameProfile {
+  id        Int                 @id @default(autoincrement())
+  username  String              @unique
+  uuid      String              @unique
+  bans      BannedGameProfile[]
+  createdAT DateTime            @default(now())
+}
+
+model BannedGameProfile {
+  id             Int             @id @default(autoincrement())
+  user           UserGameProfile @relation(fields: [userUUID], references: [uuid])
+  userUUID       String
+  reason         String          @default("")
+  bannedAt       DateTime        @default(now())
+  banDuration    Int
+  expired        Boolean
+  createdAT      DateTime        @default(now())
+  expirationDate DateTime
+
+  @@map("DATE_ADD(bannedAt, INTERVAL banDuration SECOND)")
+}
+
+// PACKAGES
 model Log {
   id         Int            @id @default(autoincrement())
   ip         String         @default("")
@@ -44,29 +67,6 @@ model LoggedResponse {
   createdAT          DateTime @default(now())
 }
 
-model UserGameProfile {
-  id        Int                 @id @default(autoincrement())
-  username  String              @unique
-  uuid      String              @unique
-  bans      BannedGameProfile[]
-  createdAT DateTime            @default(now())
-}
-
-model BannedGameProfile {
-  id             Int             @id @default(autoincrement())
-  user           UserGameProfile @relation(fields: [userUUID], references: [uuid])
-  userUUID       String
-  reason         String          @default("")
-  bannedAt       DateTime        @default(now())
-  banDuration    Int
-  expired        Boolean
-  createdAT      DateTime        @default(now())
-  expirationDate DateTime
-
-  @@map("DATE_ADD(bannedAt, INTERVAL banDuration SECOND)")
-}
-
-// PACKAGES
 model UserApplication {
   id                Int         @id @default(autoincrement())
   applicationId     String      @unique
@@ -88,3 +88,4 @@ model AuthorizedIp {
   ip        String   @unique
   createdAT DateTime @default(now())
 }
+

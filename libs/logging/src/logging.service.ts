@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import { LoggedRequest, LoggedResponse } from "../../prisma/client";
 import { Request, Response } from "express";
 import { LogsService } from "./logs/logs.service";
+import {LoggedRequest, LoggedResponse} from "../prisma/client";
 
 @Injectable()
 export class LoggingService {

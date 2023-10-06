@@ -23,6 +23,12 @@
       ],
       "@core/security/*": [
         "libs/security/src/*"
+      ],
+      "@core/logging": [
+        "libs/logging/src"
+      ],
+      "@core/logging/*": [
+        "libs/logging/src/*"
       ]
     }
   }
