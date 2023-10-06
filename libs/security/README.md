@@ -8,7 +8,7 @@ Import the SecurityModule into your application.
 In your app.module.ts file:
 ```ts
 import { Module } from '@nestjs/common';
-import { SecurityModule } from '@your-package-name/nestjs-security';
+import { SecurityModule } from '@core/security';
 
 @Module({
     imports: [
