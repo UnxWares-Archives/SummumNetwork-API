@@ -1,6 +1,6 @@
 {
   "name": "bothapi",
-  "version": "0.1",
+  "version": "1.0.0",
   "description": "",
   "author": "Davidutz_",
   "private": true,
@@ -15,7 +15,8 @@
     "generate:app": "nest generate app",
     "generate:lib": "nest generate lib",
     "db:generate": "pnpm prisma generate --schema",
-    "db:studio": "pnpm prisma studio --schema"
+    "db:studio": "pnpm prisma studio --schema",
+    "db:deploy": " dotenv -e .env.database -- pnpm prisma migrate deploy"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.0",

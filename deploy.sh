@@ -18,6 +18,7 @@ else
   cp ./package.json ./dist/apps/"$1"
 
   cp ./apps/"$1"/prisma/schema.prisma ./dist/apps/"$1"/
+  cp -r ./apps/"$1"/prisma/migrations ./dist/apps/"$1"/migrations
 
   EXAMPLES=$(find apps/"$1" -type f -name "*.example")
   for EXAMPLE in $EXAMPLES; do
