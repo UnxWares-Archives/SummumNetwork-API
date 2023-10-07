@@ -15,8 +15,24 @@ model GameSyncProfile {
   uuid            String                   @unique
   applicationId   String                   @unique
   userApplication UserApplication          @relation(fields: [applicationId], references: [applicationId])
+  areaRepository  GameSyncAreaRepository[]
   testRepository  GameSyncTestRepository[]
   createdAT       DateTime                 @default(now())
+}
+
+model GameSyncAreaRepository {
+  id              Int             @id @default(autoincrement())
+  name            String
+  priority        Int
+  time            Int
+  overrideTime    Boolean
+  weather         String
+  overrideWeather Boolean
+  dimension       Json
+  aPosition       Json
+  bPosition       Json
+  syncProfileUuid String
+  syncProfile     GameSyncProfile @relation(fields: [syncProfileUuid], references: [uuid], onDelete: Cascade)
 }
 
 model GameSyncTestRepository {
