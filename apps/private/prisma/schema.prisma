@@ -16,7 +16,6 @@ model GameSyncProfile {
   applicationId   String                   @unique
   userApplication UserApplication          @relation(fields: [applicationId], references: [applicationId])
   areaRepository  GameSyncAreaRepository[]
-  testRepository  GameSyncTestRepository[]
   createdAT       DateTime                 @default(now())
 }
 
