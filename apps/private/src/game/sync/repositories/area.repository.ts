@@ -1,5 +1,6 @@
 import RepositoryController from "./repository-controller.decorator";
 import {z} from "zod";
+import {HasPrivileges} from "@core/security/auth/privileges/privileges.guard";
 
 const area = z.object({
     id: z.number(),
@@ -25,6 +26,7 @@ const area = z.object({
     })
 });
 
+@HasPrivileges('game-sync')
 @RepositoryController('game/sync/repositories/areas', 'gameSyncAreaRepository', {
     syncProfile: {
         use: true,

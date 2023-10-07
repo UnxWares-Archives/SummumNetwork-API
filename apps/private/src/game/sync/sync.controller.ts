@@ -9,7 +9,9 @@ import {JwtPayload} from "@core/security/auth/jwt-payload.interface";
 import {Payload} from "@core/security/auth/payload.decorator";
 import {GameSyncProfilesService} from "./profiles/profiles.service";
 import {GameSyncProfile} from "../../../prisma/client";
+import {HasPrivileges} from "@core/security/auth/privileges/privileges.guard";
 
+@HasPrivileges('game-sync')
 @Controller('game/sync')
 export class GameSyncController {
     constructor(private profilesService: GameSyncProfilesService) {}

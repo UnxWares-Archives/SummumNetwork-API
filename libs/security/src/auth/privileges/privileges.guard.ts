@@ -7,10 +7,9 @@ import {
 import { Reflector } from "@nestjs/core";
 import { Privilege } from "../../../prisma/client";
 import { JwtPayload } from "../jwt-payload.interface";
-import { PrivilegesEnum } from "./privileges.enum";
 
 const PRIVILEGES = "privileges";
-export const HasPrivileges = (...privileges: PrivilegesEnum[]) =>
+export const HasPrivileges = (...privileges: String[]) =>
 	SetMetadata(PRIVILEGES, privileges);
 
 @Injectable()
@@ -18,8 +17,8 @@ export class PrivilegesGuard implements CanActivate {
 	constructor(private reflector: Reflector) {}
 
 	canActivate(context: ExecutionContext) {
-		const requiredPrivileges: PrivilegesEnum[] =
-			this.reflector.getAllAndOverride<PrivilegesEnum[]>(PRIVILEGES, [
+		const requiredPrivileges: String[] =
+			this.reflector.getAllAndOverride<String[]>(PRIVILEGES, [
 				context.getHandler(),
 				context.getClass(),
 			]);
@@ -34,7 +33,7 @@ export class PrivilegesGuard implements CanActivate {
 
 		const userPrivileges: Privilege[] = payload.privileges || [];
 
-		return requiredPrivileges.every((requiredPrivilege: PrivilegesEnum) =>
+		return requiredPrivileges.every((requiredPrivilege: String) =>
 			userPrivileges.some(
 				(userPrivilege: Privilege): boolean =>
 					userPrivilege.name === requiredPrivilege,
