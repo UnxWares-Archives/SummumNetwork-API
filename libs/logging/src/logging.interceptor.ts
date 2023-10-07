@@ -4,17 +4,17 @@ import {
 	Injectable,
 	NestInterceptor,
 } from "@nestjs/common";
-import { Request, Response } from "express";
 import { Observable, tap } from "rxjs";
 import { LoggingService } from "./logging.service";
+import {FastifyReply, FastifyRequest} from "fastify";
 
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {
 	constructor(private loggingService: LoggingService) {}
 
 	intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
-		const request: Request = context.switchToHttp().getRequest();
-		const response: Response = context.switchToHttp().getResponse();
+		const request: FastifyRequest = context.switchToHttp().getRequest();
+		const response: FastifyReply = context.switchToHttp().getResponse();
 		const now: number = Date.now();
 
 		return next.handle().pipe(

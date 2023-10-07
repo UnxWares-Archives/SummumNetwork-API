@@ -1,16 +1,15 @@
 import { INestApplication } from "@nestjs/common";
 import { NestFactory, Reflector } from "@nestjs/core";
-import { NestExpressApplication } from "@nestjs/platform-express";
-import helmet from "helmet";
+import helmet from "@fastify/helmet";
 import { AppModule } from "./app.module";
+import {FastifyAdapter, NestFastifyApplication} from "@nestjs/platform-fastify";
 
 async function bootstrap() {
-	const app: INestApplication =
-		await NestFactory.create<NestExpressApplication>(AppModule);
+	const app: NestFastifyApplication = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
 
-	app.use(helmet());
+	await app.register(helmet);
 
-	app.listen(7070);
+	await app.listen(7070);
 }
 
 bootstrap();

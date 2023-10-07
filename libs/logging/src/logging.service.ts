@@ -1,27 +1,27 @@
 import { Injectable } from "@nestjs/common";
-import { Request, Response } from "express";
 import { LoggedRequest, LoggedResponse } from "../prisma/client";
 import { LogsService } from "./logs/logs.service";
+import {FastifyReply, FastifyRequest} from "fastify";
 
 @Injectable()
 export class LoggingService {
 	constructor(private logsService: LogsService) {}
 
 	async log(
-		request: Request,
-		response: Response,
+		request: FastifyRequest,
+		response: FastifyReply,
 		data: unknown,
 		timeToHandle: number,
 	): Promise<void> {
 		const prismaRequest: LoggedRequest = await this.logsService.createRequest(
 			request.ip,
-			request.get("user-agent"),
+			request.headers["user-agent"],
 			request.method,
 			request.url,
 			JSON.stringify(request.query),
 			JSON.stringify(request.headers),
 			JSON.stringify(request.body),
-			JSON.stringify(request.cookies),
+			JSON.stringify(request.headers.cookie),
 		);
 
 		const prismaResponse: LoggedResponse =
@@ -37,9 +37,7 @@ export class LoggingService {
 		console.log(
 			`[Logging] ${request.ip} | ${request.method}  ${
 				request.url
-			}  (${request.get("user-agent")}) ${
-				request.statusCode
-			} - ${timeToHandle}ms`,
+			}  (${request.headers["user-agent"]}) - ${timeToHandle}ms`,
 		);
 	}
 }

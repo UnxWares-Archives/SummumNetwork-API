@@ -7,7 +7,7 @@ import {
 	HttpStatus,
 } from "@nestjs/common";
 import { HttpAdapterHost } from "@nestjs/core";
-import { Request, Response } from "express";
+import { FastifyRequest, FastifyReply } from "fastify";
 
 @Catch()
 export class AllExceptionsFiler implements ExceptionFilter {
@@ -17,8 +17,8 @@ export class AllExceptionsFiler implements ExceptionFilter {
 	) {}
 
 	async catch(exception: unknown, host: ArgumentsHost): Promise<void> {
-		const request: Request = host.switchToHttp().getRequest();
-		const response: Response = host.switchToHttp().getResponse();
+		const request: FastifyRequest = host.switchToHttp().getRequest();
+		const response: FastifyReply = host.switchToHttp().getResponse();
 
 		const httpStatus: number =
 			exception instanceof HttpException
