@@ -10,26 +10,28 @@ generator client {
 }
 
 // MODELS
-model UserGameProfile {
-  id        Int                 @id @default(autoincrement())
-  username  String              @unique
-  uuid      String              @unique
-  bans      BannedGameProfile[]
-  createdAT DateTime            @default(now())
+model GameSyncProfile {
+  id              Int                      @id @default(autoincrement())
+  uuid            String                   @unique
+  applicationId   String                   @unique
+  userApplication UserApplication          @relation(fields: [applicationId], references: [applicationId])
+  areaRepository  GameSyncAreaRepository[]
+  createdAT       DateTime                 @default(now())
 }
 
-model BannedGameProfile {
-  id             Int             @id @default(autoincrement())
-  user           UserGameProfile @relation(fields: [userUUID], references: [uuid])
-  userUUID       String
-  reason         String          @default("")
-  bannedAt       DateTime        @default(now())
-  banDuration    Int
-  expired        Boolean
-  createdAT      DateTime        @default(now())
-  expirationDate DateTime
-
-  @@map("DATE_ADD(bannedAt, INTERVAL banDuration SECOND)")
+model GameSyncAreaRepository {
+  id              Int             @id @default(autoincrement())
+  name            String
+  priority        Int
+  time            Int
+  overrideTime    Boolean
+  weather         String
+  overrideWeather Boolean
+  dimension       Json
+  aPosition       Json
+  bPosition       Json
+  syncProfileUuid String
+  syncProfile     GameSyncProfile @relation(fields: [syncProfileUuid], references: [uuid], onDelete: Cascade)
 }
 
 // PACKAGES
@@ -68,12 +70,13 @@ model LoggedResponse {
 }
 
 model UserApplication {
-  id                Int         @id @default(autoincrement())
-  applicationId     String      @unique
-  applicationSecret String      @default("")
-  description       String      @default("")
+  id                Int              @id @default(autoincrement())
+  applicationId     String           @unique
+  applicationSecret String           @default("")
+  description       String           @default("")
   privileges        Privilege[]
-  createdAt         DateTime    @default(now())
+  gameSyncProfile   GameSyncProfile?
+  createdAt         DateTime         @default(now())
 }
 
 model Privilege {
@@ -88,4 +91,3 @@ model AuthorizedIp {
   ip        String   @unique
   createdAT DateTime @default(now())
 }
-

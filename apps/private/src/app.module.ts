@@ -12,6 +12,7 @@ import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { AllExceptionsFiler } from "./exception/all-exceptions.filter";
 import { ExceptionModule } from "./exception/exception.module";
 import { PrismaService } from "./prisma.service";
+import {GameModule} from "./game/game.module";
 
 @Module({
 	imports: [
@@ -29,6 +30,7 @@ import { PrismaService } from "./prisma.service";
 		SecurityModule,
 		LoggingModule,
 		ExceptionModule,
+		GameModule,
 	],
 	providers: [
 		{
