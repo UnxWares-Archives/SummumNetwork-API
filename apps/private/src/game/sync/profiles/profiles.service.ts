@@ -17,7 +17,7 @@ export class GameSyncProfilesService {
         });
     }
 
-    async findOneByApplicationId(applicationId: string): Promise<GameSyncProfile | null> {
+    async findOne(applicationId: string): Promise<GameSyncProfile | null> {
         return this.prismaService.gameSyncProfile.findUnique({
             where: { applicationId }
         })

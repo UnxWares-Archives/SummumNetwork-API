@@ -17,7 +17,7 @@ export class GameSyncController {
     @Get()
     async getSyncProfile(@Payload() payload: JwtPayload): Promise<GameSyncProfile> {
         try {
-            const profile: GameSyncProfile = await this.profilesService.findOneByApplicationId(payload.applicationId);
+            const profile: GameSyncProfile = await this.profilesService.findOne(payload.applicationId);
             if (profile) {
                 return profile;
             }
@@ -36,7 +36,7 @@ export class GameSyncController {
     @Delete()
     async deleteSyncProfile(@Payload() payload: JwtPayload): Promise<{message: string}> {
         try {
-            const profile: GameSyncProfile = await this.profilesService.findOneByApplicationId(payload.applicationId);
+            const profile: GameSyncProfile = await this.profilesService.findOne(payload.applicationId);
             if (!profile) throw new BadRequestException('No Game Sync Profile found for deletion.');
 
 

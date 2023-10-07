@@ -11,11 +11,19 @@ generator client {
 
 // MODELS
 model GameSyncProfile {
+  id              Int                      @id @default(autoincrement())
+  uuid            String                   @unique
+  applicationId   String                   @unique
+  userApplication UserApplication          @relation(fields: [applicationId], references: [applicationId])
+  testRepository  GameSyncTestRepository[]
+  createdAT       DateTime                 @default(now())
+}
+
+model GameSyncTestRepository {
   id              Int             @id @default(autoincrement())
-  uuid            String          @unique
-  applicationId   String          @unique
-  userApplication UserApplication @relation(fields: [applicationId], references: [applicationId])
-  createdAT       DateTime        @default(now())
+  name            String
+  syncProfileUuid String
+  syncProfile     GameSyncProfile @relation(fields: [syncProfileUuid], references: [uuid], onDelete: Cascade)
 }
 
 // PACKAGES
