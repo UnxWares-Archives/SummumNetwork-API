@@ -13,6 +13,7 @@ import { AllExceptionsFiler } from "./exception/all-exceptions.filter";
 import { ExceptionModule } from "./exception/exception.module";
 import { PrismaService } from "./prisma.service";
 import {GameModule} from "./game/game.module";
+import {AppController} from "./app.controller";
 
 @Module({
 	imports: [
@@ -32,6 +33,7 @@ import {GameModule} from "./game/game.module";
 		ExceptionModule,
 		GameModule,
 	],
+	controllers: [AppController],
 	providers: [
 		{
 			provide: APP_GUARD,
