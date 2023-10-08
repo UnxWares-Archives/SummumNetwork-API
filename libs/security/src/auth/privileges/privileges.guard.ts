@@ -9,7 +9,7 @@ import { Privilege } from "../../../prisma/client";
 import { JwtPayload } from "../jwt-payload.interface";
 
 const PRIVILEGES = "privileges";
-export const HasPrivileges = (...privileges: String[]) =>
+export const HasPrivileges = (...privileges: string[]) =>
 	SetMetadata(PRIVILEGES, privileges);
 
 @Injectable()
@@ -17,11 +17,9 @@ export class PrivilegesGuard implements CanActivate {
 	constructor(private reflector: Reflector) {}
 
 	canActivate(context: ExecutionContext) {
-		const requiredPrivileges: String[] =
-			this.reflector.getAllAndOverride<String[]>(PRIVILEGES, [
-				context.getHandler(),
-				context.getClass(),
-			]);
+		const requiredPrivileges: string[] = this.reflector.getAllAndOverride<
+			string[]
+		>(PRIVILEGES, [context.getHandler(), context.getClass()]);
 
 		if (!requiredPrivileges) return true;
 
@@ -33,7 +31,7 @@ export class PrivilegesGuard implements CanActivate {
 
 		const userPrivileges: Privilege[] = payload.privileges || [];
 
-		return requiredPrivileges.every((requiredPrivilege: String) =>
+		return requiredPrivileges.every((requiredPrivilege: string) =>
 			userPrivileges.some(
 				(userPrivilege: Privilege): boolean =>
 					userPrivilege.name === requiredPrivilege,

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
+import { FastifyReply, FastifyRequest } from "fastify";
 import { LoggedRequest, LoggedResponse } from "../prisma/client";
 import { LogsService } from "./logs/logs.service";
-import {FastifyReply, FastifyRequest} from "fastify";
 
 @Injectable()
 export class LoggingService {
@@ -35,9 +35,7 @@ export class LoggingService {
 		await this.logsService.createLog(request.ip, prismaRequest, prismaResponse);
 
 		console.log(
-			`[Logging] ${request.ip} | ${request.method}  ${
-				request.url
-			}  (${request.headers["user-agent"]}) - ${timeToHandle}ms`,
+			`[Logging] ${request.ip} | ${request.method}  ${request.url}  (${request.headers["user-agent"]}) - ${timeToHandle}ms`,
 		);
 	}
 }

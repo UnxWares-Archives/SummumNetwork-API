@@ -1,9 +1,9 @@
-import {Module} from "@nestjs/common";
-import {GameSyncProfilesService} from "./profiles.service";
-import {PrismaService} from "../../../prisma.service";
+import { Module } from "@nestjs/common";
+import { PrismaService } from "../../../prisma.service";
+import { GameSyncProfilesService } from "./profiles.service";
 
 @Module({
-    providers: [GameSyncProfilesService, PrismaService],
-    exports: [GameSyncProfilesService]
+	providers: [GameSyncProfilesService, PrismaService],
+	exports: [GameSyncProfilesService],
 })
 export class GameSyncProfilesModule {}

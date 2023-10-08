@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
+import { FastifyRequest } from "fastify";
 import { UserAgentService } from "./user-agent.service";
-import {FastifyRequest} from "fastify";
 
 @Injectable()
 export class UserAgentGuard implements CanActivate {

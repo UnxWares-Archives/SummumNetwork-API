@@ -4,9 +4,9 @@ import {
 	Injectable,
 	NestInterceptor,
 } from "@nestjs/common";
+import { FastifyReply, FastifyRequest } from "fastify";
 import { Observable, tap } from "rxjs";
 import { LoggingService } from "./logging.service";
-import {FastifyReply, FastifyRequest} from "fastify";
 
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {

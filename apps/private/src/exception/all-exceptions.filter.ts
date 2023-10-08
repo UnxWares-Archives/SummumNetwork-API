@@ -7,7 +7,7 @@ import {
 	HttpStatus,
 } from "@nestjs/common";
 import { HttpAdapterHost } from "@nestjs/core";
-import { FastifyRequest, FastifyReply } from "fastify";
+import { FastifyReply, FastifyRequest } from "fastify";
 
 @Catch()
 export class AllExceptionsFiler implements ExceptionFilter {

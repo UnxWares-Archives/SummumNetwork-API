@@ -1,7 +1,7 @@
-import {Module} from "@nestjs/common";
-import {GameSyncModule} from "./sync/sync.module";
+import { Module } from "@nestjs/common";
+import { GameSyncModule } from "./sync/sync.module";
 
 @Module({
-    imports: [GameSyncModule]
+	imports: [GameSyncModule],
 })
 export class GameModule {}
