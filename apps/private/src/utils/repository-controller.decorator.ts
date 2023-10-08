@@ -1,4 +1,4 @@
-import {GameSyncProfile, PrismaClient} from "../../../../prisma/client";
+import {GameSyncProfile, PrismaClient} from "../../prisma/client";
 import {
     BadRequestException,
     Body,
@@ -10,10 +10,10 @@ import {
     Post,
     UnauthorizedException
 } from "@nestjs/common";
-import {PrismaService} from "../../../prisma.service";
+import {PrismaService} from "../prisma.service";
 import {Payload} from "@core/security/auth/payload.decorator";
 import {JwtPayload} from "@core/security/auth/jwt-payload.interface";
-import {GameSyncProfilesService} from "../profiles/profiles.service";
+import {GameSyncProfilesService} from "../game/sync/profiles/profiles.service";
 import {ZodSchema} from "zod";
 
 type Table = {

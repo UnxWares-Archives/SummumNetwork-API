@@ -1,4 +1,4 @@
-import RepositoryController from "./repository-controller.decorator";
+import RepositoryController from "../../../utils/repository-controller.decorator";
 import {z} from "zod";
 import {HasPrivileges} from "@core/security/auth/privileges/privileges.guard";
 
