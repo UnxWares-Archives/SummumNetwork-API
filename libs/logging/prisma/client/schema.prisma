@@ -1,0 +1,45 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider     = "prisma-client-js"
+  inaryTargets = ["native", "windows"]
+  output       = "./client"
+}
+
+// MODELS
+model Log {
+  id         Int            @id @default(autoincrement())
+  ip         String         @default("")
+  requestId  Int            @unique
+  responseId Int            @unique
+  request    LoggedRequest  @relation(fields: [requestId], references: [id])
+  response   LoggedResponse @relation(fields: [responseId], references: [id])
+  createdAT  DateTime       @default(now())
+}
+
+model LoggedRequest {
+  id              Int      @id @default(autoincrement())
+  ipAddress       String   @default("")
+  agent           String   @default("")
+  method          String   @default("")
+  url             String   @default("")
+  queryParameters Json?
+  requestHeaders  Json?
+  requestBody     Json?
+  requestCookies  Json?
+  Log             Log?
+  createdAT       DateTime @default(now())
+}
+
+model LoggedResponse {
+  id                 Int      @id @default(autoincrement())
+  responseStatusCode Int      @default(0)
+  responseHeaders    Json?
+  responseBody       Json?
+  responseTime       Int      @default(0)
+  Log                Log[]
+  createdAT          DateTime @default(now())
+}

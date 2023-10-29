@@ -5,7 +5,8 @@ datasource db {
 
 generator client {
   provider     = "prisma-client-js"
-  inaryTargets = ["native", "windows"]
+  //inaryTargets = ["native", "windows"]
+  inaryTargets = ["native", "debian-openssl-1.1.x"]
   output       = "./client"
 }
 
@@ -27,6 +28,7 @@ model GameSyncAreaRepository {
   overrideTime    Boolean
   weather         String
   overrideWeather Boolean
+  flags           Json
   dimension       Json
   aPosition       Json
   bPosition       Json
@@ -70,13 +72,13 @@ model LoggedResponse {
 }
 
 model UserApplication {
-  id                Int              @id @default(autoincrement())
-  applicationId     String           @unique
-  applicationSecret String           @default("")
-  description       String           @default("")
+  id                Int         @id @default(autoincrement())
+  applicationId     String      @unique
+  applicationSecret String      @default("")
+  description       String      @default("")
   privileges        Privilege[]
   gameSyncProfile   GameSyncProfile?
-  createdAt         DateTime         @default(now())
+  createdAt         DateTime    @default(now())
 }
 
 model Privilege {
@@ -91,3 +93,4 @@ model AuthorizedIp {
   ip        String   @unique
   createdAT DateTime @default(now())
 }
+

@@ -2,6 +2,12 @@ import { HasPrivileges } from "@core/security/auth/privileges/privileges.guard";
 import { z } from "zod";
 import RepositoryController from "../../../utils/repository-controller.decorator";
 
+const position = z.object({
+	x: z.number(),
+	y: z.number(),
+  z: z.number(),
+});
+
 const area = z.object({
 	id: z.number(),
 	name: z.string(),
@@ -10,20 +16,13 @@ const area = z.object({
 	overrideTime: z.boolean(),
 	weather: z.string(),
 	overrideWeather: z.boolean(),
-	dimension: z.object({
+	flags: z.record(z.boolean()),
+  dimension: z.object({
 		namespace: z.string(),
 		path: z.string(),
 	}),
-	aPosition: z.object({
-		x: z.number(),
-		y: z.number(),
-		z: z.number(),
-	}),
-	bPosition: z.object({
-		x: z.number(),
-		y: z.number(),
-		z: z.number(),
-	}),
+	aPosition: position,
+	bPosition: position,
 });
 
 @HasPrivileges("game-sync")

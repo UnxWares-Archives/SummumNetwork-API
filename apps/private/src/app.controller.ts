@@ -9,12 +9,12 @@ export class AppController {
 			version: process.env.npm_package_version,
 			description:
 				"The SummumNetwork Private API is a secure and exclusive interface, enabling authorized developers to programmatically interact with SummumNetwork's data and services.",
-			launch_path: "/",
+			launchPath: "/",
 			authentication: {
 				required: true,
 				type: "CREDENTIALS",
 			},
-			default_locale: "fr",
+			defaultLocale: "fr",
 		};
 	}
 }

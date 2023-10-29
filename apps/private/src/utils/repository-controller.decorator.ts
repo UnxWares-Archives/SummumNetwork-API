@@ -9,7 +9,7 @@ import {
 	Inject,
 	NotFoundException,
 	Param,
-	Patch,
+	Put,
 	Post,
 	UnauthorizedException,
 } from "@nestjs/common";
@@ -114,6 +114,7 @@ export default function RepositoryController<T extends Table>(
 
 				if (finalOptions.syncProfile.inject) {
 					const syncProfile: GameSyncProfile = await this.checkProfile(payload);
+					if (!syncProfile) throw new NotFoundException('Sync Profile Not Found');
 					Object.assign(data, { syncProfileUuid: syncProfile.uuid });
 				}
 
@@ -124,7 +125,7 @@ export default function RepositoryController<T extends Table>(
 				return finalOptions.data.get?.parse(createdItem) ?? createdItem;
 			}
 
-			@Patch(":id")
+			@Put(":id")
 			async update(
 				@Payload() payload: JwtPayload,
 				@Param("id") id: string,
