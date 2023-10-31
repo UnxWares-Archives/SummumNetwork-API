@@ -1,0 +1,39 @@
+import {HasPrivileges} from "@core/security/auth/privileges/privileges.guard";
+import RepositoryController from "../../../utils/repository-controller.decorator";
+import {z} from "zod";
+
+const spawn = z.object({
+    id: z.number(),
+    dimension: z.object({
+        namespace: z.string(),
+        path: z.string(),
+    }),
+    position: z.object({
+        x: z.number(),
+        y: z.number(),
+        z: z.number(),
+    }),
+    rotation: z.object({
+        yaw: z.number(),
+        pitch: z.number(),
+    }),
+});
+
+@HasPrivileges('game-sync')
+@RepositoryController(
+    "game/sync/repositories/spawns",
+    "gameSyncSpawnRepository",
+    {
+        syncProfile: {
+            use: true,
+            inject: true
+        },
+        data: {
+            getAll: z.array(spawn),
+            get: spawn,
+            create: spawn.omit({ id: true }),
+            update: spawn.omit({ id: true}),
+        },
+    },
+)
+export class GameSyncSpawnRepository {}

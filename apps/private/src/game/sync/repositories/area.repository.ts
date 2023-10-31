@@ -17,7 +17,7 @@ const area = z.object({
 	weather: z.string(),
 	overrideWeather: z.boolean(),
 	flags: z.record(z.boolean()),
-  dimension: z.object({
+  	dimension: z.object({
 		namespace: z.string(),
 		path: z.string(),
 	}),

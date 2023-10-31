@@ -16,7 +16,7 @@ async function bootstrap() {
 
 	await app.register(helmet);
 
-	await app.listen(7070);
+	await app.listen(7070, '0.0.0.0');
 }
 
 bootstrap();
