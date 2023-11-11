@@ -4,6 +4,7 @@ import {z} from "zod";
 
 const warp = z.object({
     id: z.number(),
+    name: z.string(),
     dimension: z.object({
         namespace: z.string(),
         path: z.string(),
@@ -32,7 +33,7 @@ const warp = z.object({
             getAll: z.array(warp),
             get: warp,
             create: warp.omit({ id: true }),
-            update: warp.omit({ id: true}),
+            update: warp.omit({ id: true }),
         },
     },
 )

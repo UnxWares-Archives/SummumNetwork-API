@@ -12,14 +12,15 @@ generator client {
 
 // MODELS
 model GameSyncProfile {
-  id              Int                       @id @default(autoincrement())
-  uuid            String                    @unique
-  applicationId   String                    @unique
-  userApplication UserApplication           @relation(fields: [applicationId], references: [applicationId])
-  areaRepository  GameSyncAreaRepository[]
-  spawnRepository GameSyncSpawnRepository[]
-  warpRepository  GameSyncWarpRepository[]
-  createdAT       DateTime                  @default(now())
+  id               Int                        @id @default(autoincrement())
+  uuid             String                     @unique
+  applicationId    String                     @unique
+  userApplication  UserApplication            @relation(fields: [applicationId], references: [applicationId])
+  areaRepository   GameSyncAreaRepository[]
+  spawnRepository  GameSyncSpawnRepository[]
+  warpRepository   GameSyncWarpRepository[]
+  playerRepository GameSyncPlayerRepository[]
+  createdAT        DateTime                   @default(now())
 }
 
 model GameSyncAreaRepository {
@@ -49,12 +50,40 @@ model GameSyncSpawnRepository {
 
 model GameSyncWarpRepository {
   id              Int             @id @default(autoincrement())
+  name            String
   dimension       Json
   position        Json
   rotation        Json
   syncProfileUuid String
   syncProfile     GameSyncProfile @relation(fields: [syncProfileUuid], references: [uuid], onDelete: Cascade)
 }
+
+model GameSyncPlayerRepository {
+  id              Int             @id @default(autoincrement())
+  uuid            String          @unique
+  syncProfileUuid String
+  syncProfile     GameSyncProfile @relation(fields: [syncProfileUuid], references: [uuid], onDelete: Cascade)
+  createdAT       DateTime        @default(now())
+}
+
+// model RadioSyncMusicList {
+//   id        Int             @id @default(autoincrement())
+//   name      String
+//   author    String
+//   path      String
+//   votes     RadioSyncVote[]
+//   createdAT DateTime        @default(now())
+// }
+//
+// model RadioSyncVote {
+//   id         Int                @id @default(autoincrement())
+//   musicId    Int
+//   music      RadioSyncMusicList @relation(fields: [musicId], references: [id], onDelete: Cascade)
+//   goodVotes  Int
+//   badVotes   Int
+//   //TODO VOTED USERS
+//   isFinished Boolean
+// }
 
 // PACKAGES
 model Log {
