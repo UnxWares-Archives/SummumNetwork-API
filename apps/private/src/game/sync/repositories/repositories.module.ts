@@ -4,11 +4,11 @@ import { GameSyncProfilesModule } from "../profiles/profiles.module";
 import { GameSyncAreaRepository } from "./area.repository";
 import {GameSyncSpawnRepository} from "./spawn.repository";
 import {GameSyncWarpRepository} from "./warp.repository";
-import {GameSyncPlayerRepository} from "./player.repository";
+import {GameSyncAfkLocationRepository} from "./afkLocation.repository";
 
 @Module({
 	imports: [GameSyncProfilesModule],
-	controllers: [GameSyncAreaRepository, GameSyncSpawnRepository, GameSyncWarpRepository, GameSyncPlayerRepository],
+	controllers: [GameSyncAreaRepository, GameSyncSpawnRepository, GameSyncWarpRepository, GameSyncAfkLocationRepository],
 	providers: [PrismaService],
 })
 export class GameSyncRepositoriesModule {}

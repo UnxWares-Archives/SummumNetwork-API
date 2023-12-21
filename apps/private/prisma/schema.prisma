@@ -12,15 +12,15 @@ generator client {
 
 // MODELS
 model GameSyncProfile {
-  id               Int                        @id @default(autoincrement())
-  uuid             String                     @unique
-  applicationId    String                     @unique
-  userApplication  UserApplication            @relation(fields: [applicationId], references: [applicationId])
-  areaRepository   GameSyncAreaRepository[]
-  spawnRepository  GameSyncSpawnRepository[]
-  warpRepository   GameSyncWarpRepository[]
-  playerRepository GameSyncPlayerRepository[]
-  createdAT        DateTime                   @default(now())
+  id                    Int                             @id @default(autoincrement())
+  uuid                  String                          @unique
+  applicationId         String                          @unique
+  userApplication       UserApplication                 @relation(fields: [applicationId], references: [applicationId])
+  areaRepository        GameSyncAreaRepository[]
+  spawnRepository       GameSyncSpawnRepository[]
+  warpRepository        GameSyncWarpRepository[]
+  afkLocationRepository GameSyncAfkLocationRepository[]
+  createdAT             DateTime                        @default(now())
 }
 
 model GameSyncAreaRepository {
@@ -58,12 +58,37 @@ model GameSyncWarpRepository {
   syncProfile     GameSyncProfile @relation(fields: [syncProfileUuid], references: [uuid], onDelete: Cascade)
 }
 
-model GameSyncPlayerRepository {
+model GameSyncAfkLocationRepository {
   id              Int             @id @default(autoincrement())
-  uuid            String          @unique
+  dimension       Json
+  position        Json
+  rotation        Json
   syncProfileUuid String
   syncProfile     GameSyncProfile @relation(fields: [syncProfileUuid], references: [uuid], onDelete: Cascade)
-  createdAT       DateTime        @default(now())
+}
+
+model Player {
+  uuid String @unique
+  name String 
+  lastLogin DateTime
+  bans PlayerBan[]
+  patreon_isPatron Boolean
+  patreon_type String
+  patreon_until DateTime
+  skyblockProfileUuid String
+  apocalypseProfileUuid String
+  survivalProfileUuid String
+  createdAT DateTime @default(now())
+}
+
+model PlayerBan {
+  id Int @id @default(autoincrement())
+  player Player @relation(fields: [playerUuid], references: [uuid], onDelete: Cascade)
+  playerUuid String 
+  bannedUntil DateTime
+  reason String
+  bannedBy String
+  createdAT DateTime @default(now())
 }
 
 // model RadioSyncMusicList {

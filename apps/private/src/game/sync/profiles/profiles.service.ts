@@ -1,5 +1,4 @@
 import * as crypto from "crypto";
-import { JwtPayload } from "@core/security/auth/jwt-payload.interface";
 import { Injectable } from "@nestjs/common";
 import { GameSyncProfile } from "../../../../prisma/client";
 import { PrismaService } from "../../../prisma.service";
