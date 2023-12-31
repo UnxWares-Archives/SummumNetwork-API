@@ -1,0 +1,50 @@
+import { Inject, Injectable } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import * as argon2 from "argon2";
+import { UserApplication } from "../../prisma/client";
+import { JwtPayload } from "./jwt-payload.interface";
+import { ApplicationService } from "./users/users.service";
+
+@Injectable()
+export class AuthService {
+	constructor(
+		private usersService: ApplicationService,
+		private jwtService: JwtService,
+	) {}
+
+	async validateUser(applicationId: string, applicationSecret: string) {
+		const user: UserApplication = await this.usersService.findOne(
+			applicationId,
+		);
+
+		if (
+			user &&
+			(await argon2.verify(user.applicationSecret, applicationSecret))
+		) {
+			const { applicationSecret, ...result } = user;
+			return result;
+		}
+		return null;
+	}
+
+	async login(user: UserApplication) {
+		const payload: JwtPayload = {
+			sub: user.id,
+			applicationId: user.applicationId,
+			privileges: await this.usersService.getPrivileges(user.applicationId),
+		};
+		return {
+			accessToken: await this.jwtService.signAsync(payload),
+		};
+	}
+
+	async getProfile(payload: JwtPayload): Promise<UserApplication | null> {
+		const user: UserApplication = await this.usersService.findOne(
+			payload.applicationId,
+		);
+
+		if (user) return user;
+
+		return null;
+	}
+}

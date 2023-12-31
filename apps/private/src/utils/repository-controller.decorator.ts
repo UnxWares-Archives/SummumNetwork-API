@@ -9,8 +9,8 @@ import {
 	Inject,
 	NotFoundException,
 	Param,
-	Put,
 	Post,
+	Put,
 	UnauthorizedException,
 } from "@nestjs/common";
 import { ZodSchema } from "zod";
@@ -114,7 +114,8 @@ export default function RepositoryController<T extends Table>(
 
 				if (finalOptions.syncProfile.inject) {
 					const syncProfile: GameSyncProfile = await this.checkProfile(payload);
-					if (!syncProfile) throw new NotFoundException('Sync Profile Not Found');
+					if (!syncProfile)
+						throw new NotFoundException("Sync Profile Not Found");
 					Object.assign(data, { syncProfileUuid: syncProfile.uuid });
 				}
 

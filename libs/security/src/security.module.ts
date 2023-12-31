@@ -1,10 +1,9 @@
-import { AuthModule } from "@core/security/auth/auth.module";
-import { FiltersModule } from "@core/security/filters/filters.module";
+import { AuthModule } from "@core/security/modules/auth/auth.module";
 import { Module } from "@nestjs/common";
+import { IpModule } from "./modules/ip/ip.module";
+import { UserAgentModule } from "./modules/user-agent/user-agent.module";
 
 @Module({
-	imports: [SecurityModule, AuthModule, FiltersModule],
-	providers: [],
-	exports: [AuthModule, FiltersModule],
+	imports: [AuthModule, IpModule, UserAgentModule],
 })
 export class SecurityModule {}

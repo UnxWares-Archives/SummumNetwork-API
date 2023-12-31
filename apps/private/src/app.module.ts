@@ -1,20 +1,21 @@
 import { LoggingModule } from "@core/logging";
 import { LoggingInterceptor } from "@core/logging/logging.interceptor";
 import { SecurityModule } from "@core/security";
-import { JwtAuthGuard } from "@core/security/auth/jwt-auth.guard";
-import { PrivilegesGuard } from "@core/security/auth/privileges/privileges.guard";
-import { IpGuard } from "@core/security/filters/ip/ip.guard";
-import { UserAgentGuard } from "@core/security/filters/user-agent/user-agent.guard";
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
-import { AppController } from "./app.controller";
-import { AllExceptionsFiler } from "./exception/all-exceptions.filter";
-import { ExceptionModule } from "./exception/exception.module";
-import { GameModule } from "./game/game.module";
-import { PrismaService } from "./prisma.service";
 import { ZodValidationPipe } from "nestjs-zod";
+import { AppController } from "./app.controller";
+import { DatabaseModule } from "@core/database";
+import * as schema from "./db/schemas/schema";
+import { JwtAuthGuard } from "@core/security/modules/auth/jwt-auth.guard";
+import { PrivilegesGuard } from "@core/security/modules/auth/privileges/privileges.guard";
+import { IpGuard } from "@core/security/modules/ip/ip.guard";
+import { UserAgentGuard } from "@core/security/modules/user-agent/user-agent.guard";
+import { ExceptionModule } from "./exceptions/exception.module";
+import { GameModule } from "./modules/game/game.module";
+import { AllExceptionsFiler } from "./exceptions/all-exceptions.filter";
 
 @Module({
 	imports: [
@@ -29,6 +30,18 @@ import { ZodValidationPipe } from "nestjs-zod";
 			],
 			inject: [ConfigService],
 		}),
+    DatabaseModule.forRootAsync({
+      useFactory: (configService: ConfigService) => ({
+        host: configService.get<string>("DB_HOST"),
+        port: configService.get<number>("DB_PORT"),
+        user: configService.get<string>("DB_USER"),
+        password: configService.get<string>("DB_PASSWORD"),
+        database: configService.get<string>("DB_NAME"),
+        schema: schema,
+        isGlobal: true,
+      }),
+      inject: [ConfigService]
+    }),
 		SecurityModule,
 		LoggingModule,
 		ExceptionModule,
@@ -64,12 +77,10 @@ import { ZodValidationPipe } from "nestjs-zod";
 			provide: APP_FILTER,
 			useClass: AllExceptionsFiler,
 		},
-    {
-      provide: APP_PIPE,
-      useClass: ZodValidationPipe,
-    },
-		PrismaService,
+		{
+			provide: APP_PIPE,
+			useClass: ZodValidationPipe,
+		},
 	],
-	exports: [PrismaService],
 })
 export class AppModule {}

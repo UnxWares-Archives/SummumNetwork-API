@@ -1,5 +1,4 @@
 import helmet from "@fastify/helmet";
-import { INestApplication } from "@nestjs/common";
 import { NestFactory, Reflector } from "@nestjs/core";
 import {
 	FastifyAdapter,
@@ -16,7 +15,7 @@ async function bootstrap() {
 
 	await app.register(helmet);
 
-	await app.listen(7070, '0.0.0.0');
+	await app.listen(7070, "0.0.0.0");
 }
 
 bootstrap();

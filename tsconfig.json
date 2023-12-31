@@ -29,6 +29,12 @@
       ],
       "@core/logging/*": [
         "libs/logging/src/*"
+      ],
+      "@core/database": [
+        "libs/database/src"
+      ],
+      "@core/database/*": [
+        "libs/database/src/*"
       ]
     }
   }
