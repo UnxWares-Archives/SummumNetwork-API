@@ -1,9 +1,8 @@
-import { Privilege } from "../../prisma/client";
+import { IPrivilege } from "@libs/security/db/schemas/privilege.schema";
 
 export interface JwtPayload {
-	sub: number;
-	applicationId: string;
-	privileges: Privilege[];
+	sub: string;
+	privileges: IPrivilege[];
 	iat?: number;
 	exp?: number;
 }

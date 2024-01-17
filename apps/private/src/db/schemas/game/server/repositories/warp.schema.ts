@@ -2,6 +2,7 @@ import { datetime, json, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 import { uuid } from "uuidv4";
 import { GameServerProfile } from "../server-profile.schema";
 import { InferInsertModel, InferSelectModel, relations, sql } from "drizzle-orm";
+import { createInsertSchema } from "drizzle-zod";
 
 export const GameServerWarp = mysqlTable('game_server_warp', {
   id: varchar('id', { length: 36 }).primaryKey().$defaultFn(() => uuid()).notNull(),
@@ -24,3 +25,5 @@ export const GameServerWarpRelations = relations(GameServerWarp, ({ one }) => ({
 
 export type IGameServerWarp = InferSelectModel<typeof GameServerWarp>;
 export type ICreateGameServerWarp = InferInsertModel<typeof GameServerWarp>;
+
+export const InsertGameServerWarpSchema = createInsertSchema(GameServerWarp);

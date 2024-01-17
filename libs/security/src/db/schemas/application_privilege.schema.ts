@@ -1,6 +1,6 @@
 import { mysqlTable, primaryKey, varchar } from "drizzle-orm/mysql-core";
-import { Application } from "./application.schema";
-import { Privilege } from "./privilege.schema";
+import { Application, IApplication } from "./application.schema";
+import { IPrivilege, Privilege } from "./privilege.schema";
 import { relations } from "drizzle-orm";
 
 export const ApplicationPrivilege = mysqlTable('application_privilege', {
@@ -20,3 +20,7 @@ export const ApplicationPrivilegeRelations = relations(ApplicationPrivilege, ({ 
     references: [Privilege.id]
   })
 }));
+
+export type IApplicationWithPrivileges = IApplication & {
+  privileges: IPrivilege[]
+}

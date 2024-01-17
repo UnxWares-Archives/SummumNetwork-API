@@ -1,6 +1,6 @@
-import { DatabaseSchema } from '@core/database/schema.type';
-import * as securitySchema from '@core/security/db/schemas/schema';
-import * as loggingSchema from '@core/logging/db/schemas/schema';
+import { DatabaseSchema } from '@libs/database/schema.type';
+import * as securitySchema from '@libs/security/db/schemas/schema';
+import * as loggingSchema from '@libs/logging/db/schemas/schema';
 
 exportSchema(securitySchema);
 exportSchema(loggingSchema);

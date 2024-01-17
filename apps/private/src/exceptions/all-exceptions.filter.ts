@@ -1,4 +1,4 @@
-import { LoggingService } from "@core/logging";
+import { LoggingService } from "@libs/logging";
 import {
 	ArgumentsHost,
 	Catch,

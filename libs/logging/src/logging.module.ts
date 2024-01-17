@@ -1,11 +1,10 @@
 import { Module } from "@nestjs/common";
 import { LoggingInterceptor } from "./logging.interceptor";
 import { LoggingService } from "./logging.service";
-import { LogsModule } from "./logs/logs.module";
+import { LogsService } from "./modules/logs/logs.service";
 
 @Module({
-	imports: [LogsModule],
-	providers: [LoggingService, LoggingInterceptor],
+	providers: [LogsService, LoggingService, LoggingInterceptor],
 	exports: [LoggingService, LoggingInterceptor],
 })
 export class LoggingModule {}

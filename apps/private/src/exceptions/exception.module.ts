@@ -1,4 +1,4 @@
-import { LoggingModule } from "@core/logging";
+import { LoggingModule } from "@libs/logging";
 import { Module } from "@nestjs/common";
 import { AllExceptionsFiler } from "./all-exceptions.filter";
 

@@ -14,7 +14,7 @@ export class LoggingService {
 	): Promise<void> {
 		const requestId = await this.logsService.createRequest(
 			request.ip,
-			request.headers["user-agent"],
+			request.headers["user-agent"] ?? "none",
 			request.method,
 			request.url,
 			JSON.stringify(request.query),

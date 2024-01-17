@@ -9,6 +9,6 @@ export class UserAgentGuard implements CanActivate {
 	canActivate = async (context: ExecutionContext) => {
 		const request: FastifyRequest = context.switchToHttp().getRequest();
 
-		return await this.userAgentService.validate(request.headers["user-agent"]);
+		return await this.userAgentService.validate(request.headers["user-agent"] ?? "none");
 	};
 }

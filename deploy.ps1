@@ -12,12 +12,4 @@ else {
 
     pnpm build $args[0]
     Copy-Item -Path .\package.json -Destination .\dist\apps\$($args[0])
-
-    Copy-Item -Path .\apps\$($args[0])\prisma\schema.prisma -Destination .\dist\apps\$($args[0])
-    Copy-Item -Recurse -Path .\apps\$($args[0])\prisma\migrations -Destination .\dist\apps\$($args[0])\migrations
-
-    $EXAMPLES = Get-ChildItem -Path .\apps\$($args[0]) -Recurse -Filter *.example
-    foreach ($EXAMPLE in $EXAMPLES) {
-        Copy-Item -Path $EXAMPLE.FullName -Destination .\dist\apps\$($args[0])\
-    }
 }

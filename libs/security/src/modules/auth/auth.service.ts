@@ -1,50 +1,49 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import * as argon2 from "argon2";
-import { UserApplication } from "../../prisma/client";
 import { JwtPayload } from "./jwt-payload.interface";
-import { ApplicationService } from "./users/users.service";
+import { ApplicationService } from "./application/application.service";
+import * as schema from "@libs/security/db/schemas/schema";
 
 @Injectable()
 export class AuthService {
 	constructor(
-		private usersService: ApplicationService,
+		private applicationsService: ApplicationService,
 		private jwtService: JwtService,
 	) {}
 
 	async validateUser(applicationId: string, applicationSecret: string) {
-		const user: UserApplication = await this.usersService.findOne(
+		const application: schema.IApplication | null = await this.applicationsService.findOne(
 			applicationId,
 		);
 
 		if (
-			user &&
-			(await argon2.verify(user.applicationSecret, applicationSecret))
+			application &&
+			(await argon2.verify(application.secret, applicationSecret))
 		) {
-			const { applicationSecret, ...result } = user;
+			const { secret, ...result } = application;
 			return result;
 		}
 		return null;
 	}
 
-	async login(user: UserApplication) {
+	async login(application: schema.IApplication) {
 		const payload: JwtPayload = {
-			sub: user.id,
-			applicationId: user.applicationId,
-			privileges: await this.usersService.getPrivileges(user.applicationId),
+			sub: application.id,
+			privileges: await this.applicationsService.getPrivileges(application.id) ?? [],
 		};
 		return {
 			accessToken: await this.jwtService.signAsync(payload),
 		};
 	}
 
-	async getProfile(payload: JwtPayload): Promise<UserApplication | null> {
-		const user: UserApplication = await this.usersService.findOne(
-			payload.applicationId,
+	async getProfile(payload: JwtPayload): Promise<schema.IApplication | null> {
+		const application: schema.IApplication | null = await this.applicationsService.findOne(
+			payload.sub,
 		);
 
-		if (user) return user;
+		if (application) return application;
 
 		return null;
-	}
-}
+	} 
+} 

@@ -1,7 +1,7 @@
-import { DatabaseAsyncProvider } from "@core/database/database.provider";
+import { DatabaseAsyncProvider } from "@libs/database/database.provider";
 import { Inject, Injectable } from "@nestjs/common";
 import { MySql2Database } from "drizzle-orm/mysql2";
-import * as schema from "@core/logging/db/schemas/schema"
+import * as schema from "@libs/logging/db/schemas/schema"
 import { uuid } from "uuidv4";
 
 @Injectable()

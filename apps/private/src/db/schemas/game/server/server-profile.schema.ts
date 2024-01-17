@@ -1,4 +1,4 @@
-import { Application } from "@core/security/db/schemas/application.schema";
+import { Application } from "@libs/security/db/schemas/application.schema";
 import { InferInsertModel, InferSelectModel, relations, sql } from "drizzle-orm";
 import { datetime, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 import { uuid } from "uuidv4";

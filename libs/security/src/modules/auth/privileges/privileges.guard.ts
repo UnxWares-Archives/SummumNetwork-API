@@ -6,6 +6,7 @@ import {
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { JwtPayload } from "../jwt-payload.interface";
+import { IPrivilege } from "@libs/security/db/schemas/privilege.schema";
 
 const PRIVILEGES = "privileges";
 export const HasPrivileges = (...privileges: string[]) =>
@@ -28,11 +29,11 @@ export class PrivilegesGuard implements CanActivate {
 		console.log("Privileges: \n");
 		console.log(payload);
 
-		const userPrivileges: Privilege[] = payload.privileges || [];
+		const userPrivileges: IPrivilege[] = payload.privileges || [];
 
 		return requiredPrivileges.every((requiredPrivilege: string) =>
 			userPrivileges.some(
-				(userPrivilege: Privilege): boolean =>
+				(userPrivilege: IPrivilege): boolean =>
 					userPrivilege.name === requiredPrivilege,
 			),
 		);

@@ -2,6 +2,7 @@ import { datetime, json, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 import { uuid } from "uuidv4";
 import { GameServerProfile } from "../server-profile.schema";
 import { InferInsertModel, InferSelectModel, relations, sql } from "drizzle-orm";
+import { createInsertSchema } from "drizzle-zod";
 
 export const GameServerAfkLocation = mysqlTable('game_server_afk_location', {
   id: varchar('id', { length: 36 }).primaryKey().$defaultFn(() => uuid()).notNull(),
@@ -22,3 +23,5 @@ export const GameServerAfkLocationRelations = relations(GameServerAfkLocation, (
 
 export type IGameServerAfkLocation = InferSelectModel<typeof GameServerAfkLocation>;
 export type ICreateGameServerAfkLocation = InferInsertModel<typeof GameServerAfkLocation>;
+
+export const InsertGameServerAfkLocationSchema = createInsertSchema(GameServerAfkLocation); 

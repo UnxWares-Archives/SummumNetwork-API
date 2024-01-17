@@ -8,7 +8,7 @@ export const {
 	.setClassMethodName("forRoot")
 	.setExtras(
 		{
-			isGlobal: false,
+			isGlobal: true,
 		},
 		(definition, extras) => ({ ...definition, global: extras.isGlobal }),
 	)

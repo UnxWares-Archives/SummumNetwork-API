@@ -8,7 +8,7 @@ Import the SecurityModule into your application.
 In your app.module.ts file:
 ```ts
 import { Module } from '@nestjs/common';
-import { SecurityModule } from '@core/security';
+import { SecurityModule } from '@libs/security';
 
 @Module({
     imports: [
@@ -57,7 +57,7 @@ The Security library includes the following features:
 #### -  Example Usage
 ```ts
 import { Controller, Get, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard, Public, HasPrivileges } from '@core/security';
+import { JwtAuthGuard, Public, HasPrivileges } from '@libs/security';
 
 @Controller('app')
 export class AppController {
