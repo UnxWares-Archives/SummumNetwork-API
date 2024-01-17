@@ -17,18 +17,25 @@
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
+    "strict": true,
     "paths": {
-      "@core/security": [
-        "libs/security/src"
+      "@libs/database": [
+        "libs/database/src"
       ],
-      "@core/security/*": [
-        "libs/security/src/*"
+      "@libs/database/*": [
+        "libs/database/src/*"
       ],
-      "@core/logging": [
+      "@libs/logging": [
         "libs/logging/src"
       ],
-      "@core/logging/*": [
+      "@libs/logging/*": [
         "libs/logging/src/*"
+      ],
+      "@libs/security": [
+        "libs/security/src"
+      ],
+      "@libs/security/*": [
+        "libs/security/src/*"
       ]
     }
   }

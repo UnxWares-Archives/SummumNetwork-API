@@ -1,11 +1,10 @@
-import helmet from "@fastify/helmet";
-import { INestApplication } from "@nestjs/common";
-import { NestFactory, Reflector } from "@nestjs/core";
+import { NestFactory } from "@nestjs/core";
 import {
 	FastifyAdapter,
 	NestFastifyApplication,
 } from "@nestjs/platform-fastify";
 import { AppModule } from "./app.module";
+import helmet from "@fastify/helmet";
 
 async function bootstrap() {
 	const app: NestFastifyApplication =
@@ -14,9 +13,10 @@ async function bootstrap() {
 			new FastifyAdapter(),
 		);
 
+  //@ts-expect-error
 	await app.register(helmet);
 
-	await app.listen(7070, '0.0.0.0');
+	await app.listen(7070, "0.0.0.0");
 }
 
 bootstrap();

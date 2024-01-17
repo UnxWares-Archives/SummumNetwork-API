@@ -1,42 +1,51 @@
 {
-	"$schema": "https://json.schemastore.org/nest-cli",
-	"collection": "@nestjs/schematics",
-	"sourceRoot": "apps/private/src",
-	"compilerOptions": {
-		"deleteOutDir": true,
-		"builder": "webpack",
-		"tsConfigPath": "apps/private/tsconfig.app.json",
-		"webpack": true
-	},
-	"monorepo": true,
-	"root": "apps/private",
-	"projects": {
-		"private": {
-			"type": "application",
-			"root": "apps/private",
-			"entryFile": "main",
-			"sourceRoot": "apps/private/src",
-			"compilerOptions": {
-				"tsConfigPath": "apps/private/tsconfig.app.json"
-			}
-		},
-		"security": {
-			"type": "library",
-			"root": "libs/security",
-			"entryFile": "index",
-			"sourceRoot": "libs/security/src",
-			"compilerOptions": {
-				"tsConfigPath": "libs/security/tsconfig.lib.json"
-			}
-		},
-		"logging": {
-			"type": "library",
-			"root": "libs/logging",
-			"entryFile": "index",
-			"sourceRoot": "libs/logging/src",
-			"compilerOptions": {
-				"tsConfigPath": "libs/logging/tsconfig.lib.json"
-			}
-		}
-	}
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/private/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "builder": "webpack",
+    "tsConfigPath": "apps/private/tsconfig.app.json",
+    "webpack": true
+  },
+  "monorepo": true,
+  "root": "apps/private",
+  "projects": {
+    "private": {
+      "type": "application",
+      "root": "apps/private",
+      "entryFile": "main",
+      "sourceRoot": "apps/private/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/private/tsconfig.app.json"
+      }
+    },
+    "database": {
+      "type": "library",
+      "root": "libs/database",
+      "entryFile": "index",
+      "sourceRoot": "libs/database/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/database/tsconfig.lib.json"
+      }
+    },
+    "logging": {
+      "type": "library",
+      "root": "libs/logging",
+      "entryFile": "index",
+      "sourceRoot": "libs/logging/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/logging/tsconfig.lib.json"
+      }
+    },
+    "security": {
+      "type": "library",
+      "root": "libs/security",
+      "entryFile": "index",
+      "sourceRoot": "libs/security/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/security/tsconfig.lib.json"
+      }
+    }
+  }
 }

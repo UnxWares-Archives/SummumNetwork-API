@@ -3,6 +3,7 @@
 /node_modules
 
 # Logs
+logs
 *.log
 npm-debug.log*
 pnpm-debug.log*
@@ -25,7 +26,6 @@ lerna-debug.log*
 *.launch
 .settings/
 *.sublime-workspace
-Session.vim
 
 # IDE - VSCode
 .vscode/*
