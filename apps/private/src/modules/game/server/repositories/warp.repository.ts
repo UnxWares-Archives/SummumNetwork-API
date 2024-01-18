@@ -5,6 +5,6 @@ import { GameServerRepositoryController } from "./repository.controller";
 export class GameServerWarpRepository extends GameServerRepositoryController {
 
   constructor() {
-    super('GameServerWarp', 'InsertGameServerWarpSchema');
+    super('GameServerWarp', 'InsertGameServerWarpSchema', 'game.server.repository.warp');
   }
 }

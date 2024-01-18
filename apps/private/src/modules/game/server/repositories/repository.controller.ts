@@ -9,6 +9,7 @@ import { DatabaseAsyncProvider } from "@libs/database/database.provider";
 import { MySql2Database } from "drizzle-orm/mysql2";
 import { MySqlTableWithColumns } from "drizzle-orm/mysql-core";
 import { and, eq } from "drizzle-orm";
+import { HasPrivileges } from "@libs/security/modules/auth/privileges/privileges.guard";
 
 type Table = { [key in keyof typeof schema]: typeof schema[key] extends MySqlTableWithColumns<any> ? key : never; }[keyof typeof schema];
 type TableSchema = { [key in keyof typeof schema]: typeof schema[key] extends ZodObject<any, any, any, any> ? key : never; }[keyof typeof schema];
@@ -25,14 +26,19 @@ export class GameServerRepositoryController {
   private readonly createSchemaDto: ZodObject<any, any, any, any>;
   private readonly updateSchemaDto: ZodObject<any, any, any, any>;
 
-  constructor(tableName: Table, tableSchema: TableSchema) {
+  private readonly privilege: string;
+
+  constructor(tableName: Table, tableSchema: TableSchema, privilege: string) {
     this.table = schema[tableName];
     this.createSchemaDto = (schema[tableSchema] as any).omit({ serverProfileId: true });
     this.updateSchemaDto = (schema[tableSchema] as any).partial().omit({ serverProfileId: true });
+    this.privilege = privilege;
   }
 
   @Post()
   async create(@Body() body, @Payload() payload: JwtPayload) {
+    HasPrivileges(`${this.privilege}.create`);
+
     const serverProfile: schema.IGameServerProfile = await this.getServerProfile(payload.sub);
 
     const parsedBody = this.createSchemaDto.safeParse(body) ?? undefined;
@@ -56,6 +62,8 @@ export class GameServerRepositoryController {
 
   @Get()
   async findAll(@Payload() payload: JwtPayload) {
+    HasPrivileges(`${this.privilege}.get`);
+
     const serverProfile: schema.IGameServerProfile = await this.getServerProfile(payload.sub);
 
     const items = await this.db.select().from(this.table).where(eq(this.table.serverProfileId, serverProfile.id));
@@ -67,6 +75,8 @@ export class GameServerRepositoryController {
 
   @Get(':uuid')
   async findOne(@Param('uuid', ParseUUIDPipe) uuid: string, @Payload() payload: JwtPayload) {
+    HasPrivileges(`${this.privilege}.get`);
+
     const serverProfile: schema.IGameServerProfile = await this.getServerProfile(payload.sub);
 
     const item = await this.db.select().from(this.table).where(and(eq(this.table.id, uuid), eq(this.table.serverProfileId, serverProfile.id))).limit(1);
@@ -78,6 +88,8 @@ export class GameServerRepositoryController {
 
   @Patch(':uuid')
   async update(@Param('uuid', ParseUUIDPipe) uuid: string, @Body() body, @Payload() payload: JwtPayload) {
+    HasPrivileges(`${this.privilege}.update`);
+
     const serverProfile: schema.IGameServerProfile = await this.getServerProfile(payload.sub);
 
     const parsedBody = this.updateSchemaDto.safeParse(body) ?? undefined;
@@ -100,6 +112,8 @@ export class GameServerRepositoryController {
 
   @Delete(':uuid')
   async remove(@Param('uuid', ParseUUIDPipe) uuid: string, @Payload() payload: JwtPayload) {
+    HasPrivileges(`${this.privilege}.delete`);
+
     const serverProfile: schema.IGameServerProfile = await this.getServerProfile(payload.sub);
 
     try {

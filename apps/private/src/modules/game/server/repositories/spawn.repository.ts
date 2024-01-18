@@ -5,6 +5,6 @@ import { GameServerRepositoryController } from "./repository.controller";
 export class GameServerSpawnRepository extends GameServerRepositoryController {
 
   constructor() {
-    super('GameServerSpawn', 'InsertGameServerSpawnSchema');
+    super('GameServerSpawn', 'InsertGameServerSpawnSchema', 'game.server.repository.spawn');
   }
 }

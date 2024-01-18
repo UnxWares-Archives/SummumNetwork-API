@@ -5,6 +5,6 @@ import { GameServerRepositoryController } from "./repository.controller";
 export class GameServerAreaRepository extends GameServerRepositoryController {
 
   constructor() {
-    super('GameServerArea', 'InsertGameServerAreaSchema'); 
+    super('GameServerArea', 'InsertGameServerAreaSchema', 'game.server.repository.area'); 
   }
 }

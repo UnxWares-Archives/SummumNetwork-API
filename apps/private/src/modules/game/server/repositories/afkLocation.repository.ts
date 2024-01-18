@@ -5,6 +5,6 @@ import { GameServerRepositoryController } from "./repository.controller";
 export class GameServerAfkLocationsRepository extends GameServerRepositoryController {
 
   constructor() {
-    super('GameServerAfkLocation', 'InsertGameServerAfkLocationSchema');
+    super('GameServerAfkLocation', 'InsertGameServerAfkLocationSchema', 'game.server.repository.');
   }
 }
