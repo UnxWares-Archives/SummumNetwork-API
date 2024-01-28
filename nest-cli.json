@@ -46,6 +46,15 @@
       "compilerOptions": {
         "tsConfigPath": "libs/security/tsconfig.lib.json"
       }
+    },
+    "public": {
+      "type": "application",
+      "root": "apps/public",
+      "entryFile": "main",
+      "sourceRoot": "apps/public/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/public/tsconfig.app.json"
+      }
     }
   }
 }

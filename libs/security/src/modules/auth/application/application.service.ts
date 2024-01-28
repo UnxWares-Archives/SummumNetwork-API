@@ -9,42 +9,28 @@ export class ApplicationService {
   constructor(@Inject(DatabaseAsyncProvider) private db: MySql2Database<typeof schema>) { }
 
   async findOne(applicationId: string): Promise<schema.IApplicationWithPrivileges | null> {
-    const result = await this.db.query.Application.findFirst({
-      where: eq(schema.Application.id, applicationId),
-      with: {
-        privileges: {
-          columns: {
-            privilegeId: false,
-            applicationId: false,
-          },
-          with: {
-            privilege: true
-          }
-        }
-      }
-    }) ?? null;
+    const result = await this.db.select().from(schema.ApplicationPrivilege)
+      .leftJoin(schema.Application, eq(schema.ApplicationPrivilege.applicationId, schema.Application.id))
+      .leftJoin(schema.Privilege, eq(schema.ApplicationPrivilege.privilegeId, schema.Privilege.id))
+      .where(eq(schema.Application.id, applicationId));
 
-    if (!result) return null
+    if (!result || !result[0].application) return null;
+    console.log(Object.assign(result[0].application, { privileges: result.map(item => item.privilege) }));
 
-    return Object.assign(result, { "privileges": result.privileges.map(item => item.privilege) });
+    return Object.assign(result[0].application, { privileges: result.map(item => item.privilege!) });
   }
 
   async getPrivileges(applicationId: string): Promise<schema.IPrivilege[] | null> {
-    const result = await this.db.query.ApplicationPrivilege.findMany({
-      where: eq(schema.ApplicationPrivilege.applicationId, applicationId),
-      columns: {
-        applicationId: false,
-        privilegeId: false,
-      },
-      with: {
-        privilege: true
-      }
-    });
+    const result = await this.db.select().from(schema.ApplicationPrivilege)
+      .leftJoin(schema.Privilege, eq(schema.ApplicationPrivilege.privilegeId, schema.Privilege.id))
+      .where(eq(schema.ApplicationPrivilege.applicationId, applicationId));
 
-    if (!result || result.length === 0) {
+    console.log(result)
+
+    if (!result || !result[0].privilege) {
       return null;
     }
 
-    return result.map(p => p.privilege);
+    return result.map(p => p.privilege!);
   }
 }

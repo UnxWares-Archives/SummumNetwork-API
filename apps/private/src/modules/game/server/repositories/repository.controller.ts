@@ -10,6 +10,7 @@ import { MySql2Database } from "drizzle-orm/mysql2";
 import { MySqlTableWithColumns } from "drizzle-orm/mysql-core";
 import { and, eq } from "drizzle-orm";
 import { HasPrivileges } from "@libs/security/modules/auth/privileges/privileges.guard";
+import { parseInStringJson } from "apps/private/src/utils/json-parse";
 
 type Table = { [key in keyof typeof schema]: typeof schema[key] extends MySqlTableWithColumns<any> ? key : never; }[keyof typeof schema];
 type TableSchema = { [key in keyof typeof schema]: typeof schema[key] extends ZodObject<any, any, any, any> ? key : never; }[keyof typeof schema];
@@ -17,9 +18,11 @@ type TableSchema = { [key in keyof typeof schema]: typeof schema[key] extends Zo
 export class GameServerRepositoryController {
 
   @Inject(DatabaseAsyncProvider)
+  //@ts-expect-error
   private readonly db: MySql2Database<typeof schema>;
 
   @Inject(GameServerProfilesService)
+  //@ts-expect-error
   private readonly profilesService: GameServerProfilesService;
 
   private readonly table: MySqlTableWithColumns<any>;
@@ -30,11 +33,11 @@ export class GameServerRepositoryController {
 
   constructor(tableName: Table, tableSchema: TableSchema, privilege: string) {
     this.table = schema[tableName];
-    this.createSchemaDto = (schema[tableSchema] as any).omit({ serverProfileId: true });
-    this.updateSchemaDto = (schema[tableSchema] as any).partial().omit({ serverProfileId: true });
+    this.createSchemaDto = (schema[tableSchema] as any).omit({ serverProfileId: true, id: true });
+    this.updateSchemaDto = (schema[tableSchema] as any).partial().omit({ serverProfileId: true, id: true });
     this.privilege = privilege;
   }
-
+ 
   @Post()
   async create(@Body() body, @Payload() payload: JwtPayload) {
     HasPrivileges(`${this.privilege}.create`);
@@ -55,9 +58,9 @@ export class GameServerRepositoryController {
 
     const item = await this.db.select().from(this.table).where(and(eq(this.table.id, itemUuid), eq(this.table.serverProfileId, serverProfile.id))).limit(1);
 
-    if (!item) throw new InternalServerErrorException(`Failed to create ${this.table}`);
+    if (!item[0]) throw new InternalServerErrorException(`Failed to create ${this.table}`);
 
-    return item;
+    return parseInStringJson(item[0]);
   }
 
   @Get()
@@ -70,7 +73,7 @@ export class GameServerRepositoryController {
 
     if (!items) throw new NotFoundException(`Failed to fetch ${this.table}`)
 
-    return items;
+    return items.map(item => parseInStringJson(item));
   }
 
   @Get(':uuid')
@@ -81,9 +84,9 @@ export class GameServerRepositoryController {
 
     const item = await this.db.select().from(this.table).where(and(eq(this.table.id, uuid), eq(this.table.serverProfileId, serverProfile.id))).limit(1);
 
-    if (!item) throw new NotFoundException(`Failed to fetch ${this.table}`);
+    if (!item[0]) throw new NotFoundException(`Failed to fetch ${this.table}`);
 
-    return item;
+    return parseInStringJson(item[0]);
   }
 
   @Patch(':uuid')
@@ -105,9 +108,9 @@ export class GameServerRepositoryController {
 
     const item = await this.db.select().from(this.table).where(and(eq(this.table.id, uuid), eq(this.table.serverProfileId, serverProfile.id))).limit(1);
 
-    if (!item) throw new InternalServerErrorException(`Failed to update ${this.table}`);
+    if (!item[0]) throw new InternalServerErrorException(`Failed to update ${this.table}`);
 
-    return item;
+    return parseInStringJson(item[0]);
   }
 
   @Delete(':uuid')
@@ -117,7 +120,7 @@ export class GameServerRepositoryController {
     const serverProfile: schema.IGameServerProfile = await this.getServerProfile(payload.sub);
 
     try {
-      await this.db.delete(this.table).where(and(eq(this.table.id, uuid), eq(this.table.serverProfile, serverProfile.id)));
+      await this.db.delete(this.table).where(and(eq(this.table.id, uuid), eq(this.table.serverProfileId, serverProfile.id)));
     } catch (e) {
       throw new InternalServerErrorException(`Failed to delete ${this.table}`)
     }

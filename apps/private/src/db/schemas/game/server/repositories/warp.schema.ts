@@ -19,8 +19,7 @@ export const GameServerWarpRelations = relations(GameServerWarp, ({ one }) => ({
   serverProfile: one(GameServerProfile, {
     fields: [GameServerWarp.serverProfileId],
     references: [GameServerProfile.id],
-    relationName: 'warp_server_profile',
-  }) 
+  })
 }));
 
 export type IGameServerWarp = InferSelectModel<typeof GameServerWarp>;

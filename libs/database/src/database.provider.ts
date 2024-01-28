@@ -9,7 +9,7 @@ export const databaseProvider = [
 	{
 		provide: DatabaseAsyncProvider,
 		useFactory: async (databaseOptions: DatabaseModuleOptions) => {
-			const connection = await mysql.createConnection({
+			const connection = await mysql.createPool({
 				host: databaseOptions.host,
 				port: databaseOptions.port,
 				user: databaseOptions.user,

@@ -12,7 +12,7 @@ export const Application = mysqlTable('application', {
 });
 
 export const ApplicationRelations = relations(Application, ({ many }) => ({
-  privileges: many(ApplicationPrivilege, { relationName: 'application_privilege' })
+  privileges: many(ApplicationPrivilege)
 }))
 
 export type IApplication = InferSelectModel<typeof Application>;
