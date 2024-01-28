@@ -9,7 +9,7 @@ export const GameServerSpawn = mysqlTable('game_server_spawn', {
   dimension: json('dimension').notNull(),
   position: json('position').notNull(),
   rotation: json('rotation').notNull(),
-  serverProfileId: varchar('server_profile_id', { length: 36 }).notNull().references(() => GameServerProfile.id, { onDelete: 'cascade'}),
+  serverProfileId: varchar('server_profile_id', { length: 36 }).notNull().references(() => GameServerProfile.id, { onDelete: 'cascade' }),
   createdAt: datetime('created_at').default(sql`CURRENT_TIMESTAMP`).notNull(),
   updatedAt: datetime('updated_at').default(sql`CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`).notNull(),
 });
@@ -18,7 +18,6 @@ export const GameServerSpawnRelations = relations(GameServerSpawn, ({ one }) => 
   serverProfile: one(GameServerProfile, {
     fields: [GameServerSpawn.serverProfileId],
     references: [GameServerProfile.id],
-    relationName: 'spawn_server_profile'
   })
 }));
 

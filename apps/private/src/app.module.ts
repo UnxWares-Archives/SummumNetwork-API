@@ -32,11 +32,11 @@ import { GameModule } from "./modules/game/game.module";
     }),
     DatabaseModule.forRootAsync({
       useFactory: (configService: ConfigService): DatabaseModuleOptions => ({
-        host: configService.get<string>("DB_HOST"),
-        port: configService.get<number>("DB_PORT"),
-        user: configService.get<string>("DB_USER"),
-        password: configService.get<string>("DB_PASSWORD"),
-        database: configService.get<string>("DB_NAME"),
+         host: configService.get<string>('DB_HOST') ?? '127.0.0.1',
+        port: configService.get<number>('DB_PORT') ?? 3360,
+        user: configService.get<string>('DB_USER') ?? 'user',
+        password: configService.get<string>('DB_PASSWORD') ?? 'password',
+        database: configService.get<string>('DB_NAME') ?? 'db',
         schema: schema,
       }),
       inject: [ConfigService],
