@@ -12,4 +12,6 @@ else {
 
     pnpm build $args[0]
     Copy-Item -Path .\package.json -Destination .\dist\apps\$($args[0])
+    Copy-Item -Path .\apps\$($args[0])\drizzle -Destination .\dist\apps\$($args[0])
+    Copy-Item -Path .\apps\$($args[0])\*.example -Destination .\dist\apps\$($args[0])
 }
