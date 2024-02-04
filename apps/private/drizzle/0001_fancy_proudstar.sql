@@ -1,1 +1,0 @@
-ALTER TABLE `game_server_area` ADD `default` boolean NOT NULL;

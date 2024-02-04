@@ -4,6 +4,7 @@ import { MySql2Database } from "drizzle-orm/mysql2";
 import * as schema from "../../../../db/schemas/schema";
 import { eq } from "drizzle-orm";
 import { DatabaseAsyncProvider } from "@libs/database/database.provider";
+import { UpdateGameServerProfileDto } from "./profiles.dto";
 
 @Injectable()
 export class GameServerProfilesService {
@@ -34,6 +35,22 @@ export class GameServerProfilesService {
         userApplication: { connect: { applicationId } },
       },
     }); */
+  }
+
+  async updateProfile(id: string, updateDto: UpdateGameServerProfileDto): Promise<schema.IGameServerProfile> {
+    try {
+      await this.db.update(schema.GameServerProfile).set(updateDto).where(eq(schema.GameServerProfile.id, id));
+    } catch (e) {
+      throw new InternalServerErrorException('Failed to update Game Server Profile');
+    }
+
+    const updatedProfile: schema.IGameServerProfile | null = await this.db.query.GameServerProfile.findFirst({
+      where: eq(schema.GameServerProfile.id, id)
+    }) ?? null;
+
+    if (!updatedProfile) throw new InternalServerErrorException('Failed to update Game Server Profile');
+
+    return updatedProfile;
   }
 
   async findFirst(applicationId: string): Promise<schema.IGameServerProfile | null> {
