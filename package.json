@@ -17,7 +17,7 @@
     "db:generate": "pnpm drizzle-kit generate:mysql --config",
     "db:migrate": "dotenv -e .env.drizzle -- node --experimental-modules",
     "db:push": "dotenv -e .env.drizzle -- pnpm drizzle-kit push:mysql --config",
-    "db:studio": "dotenv -e .env.drizzle -- pnpm drizzle-kit studio --config"
+    "db:studio": "dotenv -e .env.drizzle -- pnpm drizzle-kit studio --host 127.0.0.1 --config"
   },
   "dependencies": {
     "@fastify/helmet": "^11.1.1",
@@ -30,6 +30,7 @@
     "@nestjs/platform-fastify": "^10.3.0",
     "@nestjs/throttler": "^5.1.1",
     "argon2": "^0.31.2",
+    "dotenv-cli": "^7.3.0",
     "drizzle-orm": "^0.29.3",
     "drizzle-zod": "^0.5.1",
     "fastify": "^4.25.2",

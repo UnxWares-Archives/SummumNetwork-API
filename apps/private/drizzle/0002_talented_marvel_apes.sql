@@ -1,0 +1,1 @@
+ALTER TABLE `game_server_profile` ADD `is_maintenance` boolean DEFAULT false NOT NULL;

@@ -8,6 +8,7 @@ export const GameServerArea = mysqlTable('game_server_area', {
   id: varchar('id', { length: 36 }).primaryKey().$defaultFn(() => uuid()).notNull(),
   name: varchar('name', { length: 256 }).notNull(),
   priority: int('priority').notNull(),
+  isDefault: boolean('is_default').notNull(),
   time: int('time').notNull(),
   overrideTime: boolean('override_time').notNull(),
   weather: varchar('weather', { length: 256 }).notNull(),

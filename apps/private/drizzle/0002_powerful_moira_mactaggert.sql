@@ -1,1 +1,0 @@
-ALTER TABLE `game_server_area` RENAME COLUMN `default` TO `is_default`;

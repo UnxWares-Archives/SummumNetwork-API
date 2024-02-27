@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "1174f8d6-635e-448d-9ba3-d114ff7a81ec",
+  "id": "56dfc015-7e4a-4886-9540-aae1774edf74",
   "prevId": "fc952b43-de5b-40ee-ad42-a59e3909ee4c",
   "tables": {
     "game_player_ban": {
@@ -99,7 +99,7 @@
           "name": "name",
           "type": "varchar(256)",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false
         },
         "last_login": {
@@ -264,8 +264,8 @@
           "notNull": true,
           "autoincrement": false
         },
-        "default": {
-          "name": "default",
+        "is_default": {
+          "name": "is_default",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
