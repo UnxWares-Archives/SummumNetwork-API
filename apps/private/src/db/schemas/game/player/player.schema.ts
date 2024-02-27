@@ -3,6 +3,7 @@ import { boolean, datetime, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 import { uuid } from "uuidv4";
 import { GamePlayerBan } from "./ban.schema";
 import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
 
 export const GamePlayer = mysqlTable('game_player', {
   id: varchar('id', { length: 36 }).primaryKey().$defaultFn(() => uuid()).notNull(),
@@ -22,4 +23,4 @@ export const GamePlayerRelations = relations(GamePlayer, ({ many }) => ({
 export type IGamePlayer = InferSelectModel<typeof GamePlayer>;
 export type ICreateGamePlayer = InferInsertModel<typeof GamePlayer>;
 
-export const InsertGamePlayerSchema = createInsertSchema(GamePlayer);
+export const InsertGamePlayerSchema = createInsertSchema(GamePlayer).merge(z.object({ lastLogin: z.coerce.date() }));

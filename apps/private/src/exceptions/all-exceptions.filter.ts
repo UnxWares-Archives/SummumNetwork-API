@@ -8,6 +8,7 @@ import {
 } from "@nestjs/common";
 import { HttpAdapterHost } from "@nestjs/core";
 import { FastifyReply, FastifyRequest } from "fastify";
+import { ZodValidationException } from "nestjs-zod";
 
 @Catch()
 export class AllExceptionsFiler implements ExceptionFilter {
@@ -35,6 +36,8 @@ export class AllExceptionsFiler implements ExceptionFilter {
 			timestamp: new Date().toISOString(),
 			path: request.url,
 		};
+
+    if (exception instanceof ZodValidationException) Object.assign(responseBody, { errors: exception.getZodError() });
 
 		await this.loggingService.log(request, response, responseBody, 0);
 
