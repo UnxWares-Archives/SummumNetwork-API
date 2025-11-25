@@ -22,6 +22,34 @@
       "when": 1707054066189,
       "tag": "0002_talented_marvel_apes",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1709316727600,
+      "tag": "0003_daffy_morlocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1709317205462,
+      "tag": "0004_even_ben_urich",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1709322650254,
+      "tag": "0005_quiet_colonel_america",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1709473798958,
+      "tag": "0006_mysterious_preak",
+      "breakpoints": true
     }
   ]
 }

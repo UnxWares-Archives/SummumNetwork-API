@@ -62,9 +62,6 @@ export class GamePlayersService {
         type: player.patreonType,
         until: player.patreonUntil
       },
-      gameProfiles: {
-
-      },
       createdAt: player.createdAt
     }
   }

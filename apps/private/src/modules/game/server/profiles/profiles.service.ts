@@ -61,6 +61,10 @@ export class GameServerProfilesService {
       where: { applicationId },
     }); */
   }
+
+  async findAll(): Promise<schema.IGameServerProfile[] | null> {
+    return await this.db.query.GameServerProfile.findMany();
+  }
   
   /**
    * @throws {InternalServerErrorException}
@@ -74,5 +78,13 @@ export class GameServerProfilesService {
     /* return this.prismaService.gameSyncProfile.delete({
       where: { uuid },
     }); */
+  }
+
+  parseProfile(profile: schema.IGameServerProfile) {
+    return {
+      ...profile,
+      //@ts-expect-error
+      enabledFeatures: JSON.parse(profile.enabledFeatures)
+    }
   }
 }
